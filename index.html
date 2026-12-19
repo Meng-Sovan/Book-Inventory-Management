@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Inventory Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <h1>Book Inventory Management</h1>
+
+    <!-- Input Form -->
+    <form id="bookForm" novalidate>
+      <div class="form-group">
+        <input type="text" id="bookId" placeholder="Book ID" required>
+      </div>
+      <div class="form-group">
+        <input type="text" id="bookTitle" placeholder="Book Title" required>
+      </div>
+      <div class="form-group">
+        <input type="text" id="bookAuthor" placeholder="Author Name" required>
+      </div>
+      <div class="form-group">
+        <select id="bookCategory" required>
+          <option value="" disabled selected>Select Category</option>
+          <option value="Programming">Programming</option>
+          <option value="Fiction">Fiction</option>
+          <option value="Science">Science</option>
+          <option value="History">History</option>
+          <option value="Design">Design</option>
+        </select>
+      </div>
+
+      <div id="errorMsg" class="error-message"></div>
+
+      <div class="button-row">
+        <button type="submit" id="submitBtn" class="btn-primary">Add Book</button>
+        <button type="button" id="cancelBtn" class="btn-secondary hidden">Cancel</button>
+      </div>
+    </form>
+
+    <!-- Data Table -->
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Title</th>
+          <th>Author</th>
+          <th>Category</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="bookTableBody">
+        <!-- Rows generated dynamically by JavaScript -->
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="deleteModal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <h3>Confirm Delete</h3>
+      <p id="deleteModalText">Are you sure you want to delete this book?</p>
+      <div class="modal-actions">
+        <button type="button" id="cancelDeleteBtn" class="btn-secondary">Cancel</button>
+        <button type="button" id="confirmDeleteBtn" class="btn-danger">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
